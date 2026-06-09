@@ -1,0 +1,248 @@
+  1: T.C. 
+  2: İSTANBUL ATLAS ÜNİVERSİTESİ
+  3: MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ
+  4: Matrix Headlight Sistemi: Kamera Tabanlı Adaptif LED Far Kontrolü
+  5: 220504032 - Vehbi Ozan GÜZEL
+  6: LİSANS BİTİRME TEZİ
+  7: Bilgisayar Mühendisliği Anabilim Dalı 
+  8: Bilgisayar Mühendisliği
+  9: Danışman
+ 10: Dr. Öğr. Üyesi Adem ÖZYAVAŞ
+ 11: Haziran, 2026
+ 12: T.C.
+ 13: İSTANBUL ATLAS ÜNİVERSİTESİ
+ 14: MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ
+ 15: Matrix Headlight Sistemi: Kamera Tabanlı Adaptif LED Far Kontrolü
+ 16: Vehbi Ozan GÜZEL tarafından hazırlanan tez çalışması 01.06.2026 tarihinde aşağıdaki jüri tarafından İstanbul Atlas Ünive
+ 17: Prof. Dr. Adı SOYADI
+ 18: Doç. Dr. Adı SOYADI
+ 19: İstanbul Atlas Üniversitesi
+ 20: … Üniversitesi
+ 21: Danışman
+ 22: Eş-Danışman
+ 23: Jüri Üyeleri
+ 24: Dr. Öğr. Üyesi Adem ÖZYAVAŞ, Danışman
+ 25: İstanbul Atlas Üniversitesi
+ 26: Dr. Öğr. Üyesi Jüri Üyesi 1, Üye
+ 27: İstanbul Atlas Üniversitesi
+ 28: Dr. Öğr. Üyesi Jüri Üyesi 2, Üye
+ 29: İstanbul Atlas Üniversitesi
+ 30: Danışmanım Dr. Öğr. Üyesi Adem ÖZYAVAŞ sorumluluğunda tarafımca hazırlanan “…….Tez Başlığı……”  başlıklı çalışmada veri t
+ 31:  Vehbi Ozan GÜZEL     
+ 32:                İmza          İmza
+ 33: Bu çalışma, “…İstanbul Atlas Üniversitesi Bilimsel Araştırma Proje Koordinatörlüğü’nün 1234A…” numaralı projesi ile dest
+ 34: TEŞEKKÜR
+ 35: Bu bitirme projesinin gerçeklenmesinde desteklerini esirgemeyen başta danışmanım Dr. Öğr. Üyesi Adem ÖZYAVAŞ olmak üzere
+ 36: Vehbi Ozan GÜZEL
+ 37: İÇİNDEKİLER
+ 38: SİMGE LİSTESİvi
+ 39: KISALTMA LİSTESİvii
+ 40: ŞEKİL LİSTESİviii
+ 41: TABLO LİSTESİix
+ 42: HARİTA LİSTESİx
+ 43: ÖZETxi
+ 44: ABSTRACTxiii
+ 45: 1 GİRİŞ VE LİTERATÜR ÖZETİ1
+ 46: 1.1Giriş1
+ 47: 1.2Literatür Özeti2
+ 48: 1.3Alt Başlık4
+ 49: 2 YÖNTEM6
+ 50: 2.1Alt Başlık6
+ 51: 2.1.1Alt Alt Başlık8
+ 52: 2.1.2Alt Alt Başlık8
+ 53: 2.2Alt Başlık9
+ 54: 2.3Alt Başlık10
+ 55: 3 BULGULAR11
+ 56: 3.1Alt Başlık11
+ 57: 3.1.1Alt Alt Başlık12
+ 58: 4 SONUÇ VE TARTIŞMA13
+ 59: 4.1Alt Başlık13
+ 60: 4.1.1Alt Alt Başlık14
+ 61: KAYNAKÇA16
+ 62: A EK İSMİ17
+ 63: TEZDEN ÜRETİLMİŞ YAYINLAR18
+ 64: SİMGE LİSTESİ
+ 65: PWMDarbe Genislik Modulasyonu
+ 66: FPSKare / Saniye
+ 67: CRCDongüsel Artiklik Denetimi
+ 68: GPIOGenel Amacli Giris/Cikis Birimi
+ 69: IOUKesisim / Birlesim Orani
+ 70: UARTEvrensel Asenkron Alici-Verici
+ 71: KISALTMA LİSTESİ
+ 72: PWMPulse Width Modulation
+ 73: FPSFrames Per Second
+ 74: CRCCyclic Redundancy Check
+ 75: GPIOGeneral Purpose Input/Output
+ 76: IOUIntersection over Union
+ 77: NMSNon-Maximum Suppression
+ 78: ONNXOpen Neural Network Exchange
+ 79: UARTUniversal Asynchronous Receiver-Transmitter
+ 80: YOLOYou Only Look Once
+ 81: COCOCommon Objects in Context
+ 82: CNNConvolutional Neural Network
+ 83: LEDLight Emitting Diode
+ 84: GPUGraphics Processing Unit
+ 85: CUDACompute Unified Device Architecture
+ 86: USBUniversal Serial Bus
+ 87: ESPEspressif Systems Processor
+ 88: LEDCLED Control (ESP32 PWM Peripheral)
+ 89: SBCSingle Board Computer
+ 90: MCUMicrocontroller Unit
+ 91: ŞEKİL LİSTESİ
+ 92: Şekil 1.1 Şekil başlıklarının ilk harfleri büyük diğer harfler küçük olmalıdır. Şekil altında ortalı yazılmalıdır3
+ 93: Şekil 2.1 Örnek resim10
+ 94: Şekil 2.2 Örnek resim10
+ 95: Şekil 4.1 Örnek resim14
+ 96: Şekil 4.2 Örnek resim14
+ 97: TABLO LİSTESİ
+ 98: Tablo 1.1 Tablolar bir sayfaya sığmazsa diğer sayfaya taşan kısmında aynı tablo numarası ile aynı başlık kullanılır. Dev
+ 99: Tablo 1.2 Örnek tablo4
+100: Tablo 2.1 Örnek tablo9
+101: Tablo 2.2 Örnek tablo9
+102: Tablo 3.3 Örnek tablo11
+103: Tablo 3.4 Örnek tablo11
+104: Tablo 4.1 Örnek tablo13
+105: Tablo 4.2 Örnek tablo14
+106: HARİTA LİSTESİ
+107: Harita 1.1 Harita numaraları da yine şekil başlıkları ile aynı özellikleri taşır4
+108: ÖZET
+109: Matrix Headlight Sistemi: Kamera Tabanlı Adaptif LED Far Kontrolü
+110: Vehbi Ozan GÜZEL
+111: Bilgisayar Mühendisliği Anabilim Dalı
+112: Bilgisayar Mühendisliği Programı
+113: Lisans Bitirme Tezi
+114: Danışman: Dr. Öğr. Üyesi Adem ÖZYAVAŞ
+115: Bu çalışmada, modern premium otomobillerdeki Matrix LED far sistemlerinin düşük maliyetli ve açık kaynaklı bir alternati
+116: Anahtar Kelimeler: Matrix far, adaptif far kontrolü, ESP32, YOLOv8, görüntü işleme, LED kontrolü
+117: ABSTRACT
+118: Matrix Headlight System: Camera-Based Adaptive LED Headlight Control
+119: Vehbi Ozan GÜZEL
+120: Department of Computer Engineering
+121: Undergraduate Thesis
+122: Supervisor: Dr. Öğr. Üyesi Adem ÖZYAVAŞ
+123: In this study, a low-cost, open-source alternative to Matrix LED headlight systems found in modern premium vehicles has 
+124: Keywords: Matrix headlight, adaptive headlight control, ESP32, YOLOv8, image processing, LED control
+125: GİRİŞ VE LİTERATÜR ÖZETİ
+126: Giriş
+127: Gece sürüşlerinde karşıdan gelen araçların far ışığından kaynaklanan kamaşma (glare) problemi, trafik güvenliği açısında
+128: Literatür Özeti
+129: Matrix LED far sistemleri ile ilgili literatür incelendiğinde, araç algılama ve far kontrolünün iki ayrı alt problem ola
+130: Adım #
+131: Açıklama
+132: 1
+133: Lorem ipsum dolor sit amet 
+134: 2
+135: Lorem ipsum dolor sit amet
+136: 9
+137: Lorem ipsum dolor sit amet …
+138: Adım #
+139: Açıklama
+140: 1
+141: Lorem ipsum dolor sit amet 
+142: 2
+143: Lorem ipsum dolor sit amet
+144: 3
+145: Lorem ipsum dolor sit amet
+146: (1.3)
+147: (1.4)
+148: YÖNTEM
+149: Sistem Mimarisi
+150: (2.1)
+151: (2.2)
+152: Geliştirilen sistem iki ana katmandan oluşmaktadır: (1) donanım katmanı ve (2) yazılım katmanı. Donanım katmanında ESP32
+153: Donanım Bileşenleri
+154: ESP32 ve LED Sürücü Devresi
+155: Seri Haberleşme Protokolü
+156: ESP32 DevKit V1: Çift çekirdekli Xtensa LX6 mimarisine sahip ESP32, 240 MHz çalışma frekansı ve 520 KB SRAM kapasitesiyl
+157: Seri Protokol Paketi
+158: Ana bilgisayar ile ESP32 arasındaki haberleşme 115200 baud hızında USB-UART köprüsü üzerinden gerçekleşmektedir. Her pak
+159: Tablo 2.1 GPIO Pin Ataması (LED 0'dan 11'e)
+160: Adım #
+161: Açıklama
+162: 1
+163: Lorem ipsum dolor sit amet 
+164: 2
+165: Lorem ipsum dolor sit amet
+166: 3
+167: Lorem ipsum dolor sit amet
+168: Tablo 2.2 Sistem Yazılım Parametreleri
+169: Adım #
+170: Açıklama
+171: 1
+172: Lorem ipsum dolor sit amet 
+173: 2
+174: Lorem ipsum dolor sit amet
+175: 3
+176: Lorem ipsum dolor sit amet
+177: Görüntü İşleme Boru Hattı
+178: Görüntü işleme boru hattı şu adımlardan oluşmaktadır:1. Görüntü edinimi: Camera sınıfı USB kamera veya video dosyasından
+179: Şekil 2.1 Sistem Blok Diyagramı
+180: Şekil 2.2 Boru Hattı Akış Şeması
+181: YOLOv8 Araç Tespiti, Far Algılayıcısı ve LED Eşleme
+182: YOLOv8n modeli COCO veri kümesinde önceden eğitilmiştir. Çalışma zamanında ultralytics paketi kullanılmamış; model ONNX 
+183: BULGULAR
+184: Donanım Testleri
+185: Açılış animasyonu testi: ESP32 güç verildiğinde otomatik başlatılan knight rider animasyonu, 12 LED kanalının tamamının 
+186: Tablo 3.1 Donanım Test Sonuçları
+187: Adım #
+188: Açıklama
+189: 1
+190: Lorem ipsum dolor sit amet 
+191: 2
+192: Lorem ipsum dolor sit amet
+193: 3
+194: Lorem ipsum dolor sit amet
+195: Tablo 3.2 Yazılım Performans Sonuçları
+196: Adım #
+197: Açıklama
+198: 1
+199: Lorem ipsum dolor sit amet 
+200: 2
+201: Lorem ipsum dolor sit amet
+202: Yazılım Performans Testleri
+203: Performans testi: onnxruntime-gpu v1.26.0 ile CUDAExecutionProvider etkin olduğunda sistem 28–32 FPS hızında çalışmaktad
+204: SONUÇ VE TARTIŞMA
+205: Genel Değerlendirme
+206: Bu çalışmada ESP32 mikrodenetleyici tabanlı 12-segmentli Matrix Headlight prototipi başarıyla tasarlanmış ve gerçeklenmi
+207: Tablo 4.1 Sistem Özet Tablosu
+208: Adım #
+209: Açıklama
+210: 1
+211: Lorem ipsum dolor sit amet 
+212: 2
+213: Lorem ipsum dolor sit amet
+214: 3
+215: Lorem ipsum dolor sit amet
+216: Tablo 4.2 Parametre Özeti
+217: Adım #
+218: Açıklama
+219: 1
+220: Lorem ipsum dolor sit amet 
+221: 2
+222: Lorem ipsum dolor sit amet
+223: Şekil 3.1 Sistem Genel Görünümü
+224: Şekil 3.2 LED Segment Gösterimi
+225: Gelecek Çalışmalar
+226: Mevcut sistemin sınırlılıkları ve olası geliştirmeler:• Gece araç tespiti için özelleştirilmiş model: COCO veri kümesi g
+227: KAYNAKÇA
+228: [1] World Health Organization, "Global Status Report on Road Safety 2023," WHO, Geneva, 2023.
+229: [2] Audi AG, "Audi Matrix LED: Technology and Function," Audi Technology Portal, 2013. [Online]. Erisim: https://www.aud
+230: [3] S. Berlak, "Matrix LED headlights: A new approach for adaptive front lighting systems," SAE Int. J. Passeng. Cars, v
+231: [4] J. Redmon, S. Divvala, R. Girshick ve A. Farhadi, "You only look once: Unified, real-time object detection," IEEE CV
+232: AESP32 Firmware Kaynak Kodu
+233: TEZDEN ÜRETİLMİŞ YAYINLAR
+234: Konferans Bildirileri
+235: 1. Çalışma 1
+236: 2. Çalışma 2
+237: Makaleler
+238: 1. Makale 1
+239: 2. Makale 2
+240: Kitaplar
+241: 1. Kitap 1
+242: 2. Kitap 2
+243: Projeler
+244: 1. Proje 1
+245: 2. Proje 2
+246: Ödüller
+247: 1. Ödül 1
+248: 2. Ödül 2

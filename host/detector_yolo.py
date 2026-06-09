@@ -21,12 +21,16 @@ import numpy as np
 MODELS_DIR  = Path(__file__).parent.parent / "models"
 MODEL_PATH  = MODELS_DIR / "yolov8n.onnx"
 
-INPUT_SIZE  = 640          # YOLOv8 standart giris boyutu (kare)
-CONF_THRESH = 0.40         # Guven esigi
+INPUT_SIZE  = 640          # Standart YOLOv8 girisi; CPU'da hizli
+try:
+    import config as _cfg
+    CONF_THRESH = _cfg.YOLO_CONF
+except Exception:
+    CONF_THRESH = 0.50     # Fallback
 NMS_THRESH  = 0.45         # NMS IOU esigi
 
 # COCO sinif indeksleri (arac kategorileri)
-VEHICLE_CLASS_IDS = {2, 3, 5, 7}  # car, motorcycle, bus, truck
+VEHICLE_CLASS_IDS = {1, 2, 3, 5, 7}  # bicycle, car, motorcycle, bus, truck
 
 
 @dataclass
@@ -163,7 +167,7 @@ class YOLODetector:
 
 
 def draw_boxes(frame_bgr: np.ndarray, boxes: list[BBox]) -> np.ndarray:
-    NAMES = {2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
+    NAMES = {1: "bicycle", 2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}
     out = frame_bgr.copy()
     for b in boxes:
         label = f"{NAMES.get(b.class_id, str(b.class_id))} {b.conf:.2f}"
@@ -175,31 +179,34 @@ def draw_boxes(frame_bgr: np.ndarray, boxes: list[BBox]) -> np.ndarray:
 
 # ---- Model export yardimcisi (bir kez calistirilir) ----------------------
 
-def export_model() -> None:
-    """yolov8n.pt -> yolov8n.onnx donusum yardimcisi.
+def export_model(model_name: str = "yolov8s") -> None:
+    """YOLOv8 modelini ONNX'e cevirir.
 
-    ultralytics paketi sadece bu export adimi icin kullanilir;
-    calisma zamaninda gerekli degildir.
+    model_name: "yolov8n" (hizli, az dogru) veya "yolov8s" (yavas, daha dogru)
+    Uzak/gece araclari icin "yolov8s" onerilir.
+
+    ultralytics paketi sadece bu export adimi icin kullanilir.
     """
     try:
         from ultralytics import YOLO
     except ImportError:
         print("Export icin: pip install ultralytics")
-        print("Export tamamlandiktan sonra ultralytics kaldirabilirsin.")
         return
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    print("YOLOv8n indiriliyor ve ONNX'e donusturuluyor...")
-    model = YOLO("yolov8n.pt")
+    print(f"{model_name} indiriliyor ve {INPUT_SIZE}x{INPUT_SIZE} ONNX'e donusturuluyor...")
+    model = YOLO(f"{model_name}.pt")
     model.export(format="onnx", imgsz=INPUT_SIZE, opset=12, simplify=True)
 
-    # ultralytics modeli calisma dizinine kaydeder; modeller/ klasorune tas
     import shutil, glob
-    onnx_files = glob.glob("yolov8n.onnx") + glob.glob("runs/**/*.onnx", recursive=True)
+    onnx_files = glob.glob(f"{model_name}.onnx") + glob.glob("runs/**/*.onnx", recursive=True)
     if onnx_files:
-        dest = MODELS_DIR / "yolov8n.onnx"
+        # MODEL_PATH "yolov8n.onnx" ariyor; dosya adini sabit yap
+        dest = MODELS_DIR / "yolov8n.onnx"  # detector_yolo bu adi ariyor
         shutil.move(onnx_files[0], dest)
         print(f"Model kopyalandi: {dest}")
+        print(f"NOT: Dosya adi 'yolov8n.onnx' olarak kaydedildi (sistem bu adi ariyor),")
+        print(f"     ama icerigi {model_name} modeli.")
     else:
         print("ONNX dosyasi bulunamadi; manuel olarak models/ klasorune kopyalayin.")
 
@@ -207,12 +214,14 @@ def export_model() -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--export", action="store_true",
-                    help="yolov8n.pt indir ve ONNX'e export et (bir kez yapilir)")
+                    help="ONNX'e export et")
+    ap.add_argument("--model", default="yolov8s",
+                    help="Model adi: yolov8n (hizli), yolov8s (varsayilan, daha dogru)")
     ap.add_argument("--test", help="Test icin goruntu dosyasi yolu")
     args = ap.parse_args()
 
     if args.export:
-        export_model()
+        export_model(args.model)
     elif args.test:
         img = cv2.imread(args.test)
         if img is None:

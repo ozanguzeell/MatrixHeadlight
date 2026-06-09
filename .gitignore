@@ -17,6 +17,12 @@ models/
 # Kalibrasyon (cihaza ozel, uretilen dosya)
 config/calibration.json
 
+# Demo videolari (buyuk binary — git'e koyma)
+videos/*.mp4
+videos/*.mov
+videos/*.avi
+videos/*.mkv
+
 # IDE
 .vscode/
 .idea/

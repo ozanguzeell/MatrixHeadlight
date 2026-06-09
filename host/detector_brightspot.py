@@ -1,38 +1,41 @@
-"""Parlak nokta algilayici — YOLO olmaksizin hizli baseline.
+"""Parlak nokta algilayici.
 
-Karanlik veya aydinlik ortamda far isigindan gelen parlak lekelerin
-x-koordinatlarini bulur. Sabit esik yerine adaptif esikleme kullanir:
-karenin en parlak noktasinin belirli bir yuzdesi esik olarak alinir.
-Boylece kameranin otomatik pozlamasi algilamayi bozmaz.
+Adaptif esikleme: karenin en parlak noktasinin belirli yuzdesi esik olur.
+Boylece kamera otomatik pozlamasi algilamayi bozmaz.
 
-Ana fonksiyon: detect(frame_bgr) -> list[float]
+Ana fonksiyonlar:
+  - detect_spots(frame) -> list[BrightSpot]   (yeni; x, y, area iceren)
+  - detect(frame) -> list[float]              (eski uyumluluk; sadece x'ler)
 """
 from __future__ import annotations
+
+from dataclasses import dataclass
 
 import cv2
 import numpy as np
 
 BLUR_KERNEL    = (7, 7)
-PEAK_RATIO     = 0.88    # Maksimum parlaklığın bu oranı eşik olur (0-1)
-                          # 0.88: en parlak yerin %88'inden yukarisi isaretlenir
-MIN_PEAK_ABS   = 80      # Bu degerden dusuk maksimum parlaklik -> hicbir sey yok
-MIN_AREA_PX    = 15      # Bu alandan kucuk lekeler gurultu sayilir
+PEAK_RATIO     = 0.88    # Maksimum parlaklığın bu oranı esik (0-1)
+MIN_PEAK_ABS   = 80      # Bu degerden dusuk max parlaklik -> bos sonuc
+MIN_AREA_PX    = 15      # Bu alandan kucuk lekeler gurultu
 MAX_AREA_FRAC  = 0.20    # Goruntu alaninin bu kadarindan buyuk lekeler atilir
 
 
-def detect(frame_bgr: np.ndarray,
-           peak_ratio: float = PEAK_RATIO,
-           debug: bool = False) -> list[float]:
-    """Parlak noktalarin x-koordinatlarini doner.
+@dataclass
+class BrightSpot:
+    x: float       # merkez x (piksel)
+    y: float       # merkez y (piksel)
+    area: float    # alan (piksel^2)
 
-    peak_ratio: max_parlaklık * peak_ratio => esik degeri.
-    debug=True ise terminale tespit bilgisi yazdirir.
-    """
+
+def detect_spots(frame_bgr: np.ndarray,
+                 peak_ratio: float = PEAK_RATIO,
+                 debug: bool = False) -> list[BrightSpot]:
+    """Parlak noktalari (x, y, area) olarak doner."""
     gray    = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
     blurred = cv2.GaussianBlur(gray, BLUR_KERNEL, 0)
 
     _, max_val, _, _ = cv2.minMaxLoc(blurred)
-
     if max_val < MIN_PEAK_ABS:
         return []
 
@@ -42,10 +45,10 @@ def detect(frame_bgr: np.ndarray,
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL,
                                    cv2.CHAIN_APPROX_SIMPLE)
 
-    img_area  = frame_bgr.shape[0] * frame_bgr.shape[1]
-    max_area  = img_area * MAX_AREA_FRAC
+    img_area = frame_bgr.shape[0] * frame_bgr.shape[1]
+    max_area = img_area * MAX_AREA_FRAC
 
-    x_coords: list[float] = []
+    spots: list[BrightSpot] = []
     for cnt in contours:
         area = cv2.contourArea(cnt)
         if area < MIN_AREA_PX or area > max_area:
@@ -54,13 +57,19 @@ def detect(frame_bgr: np.ndarray,
         if M["m00"] == 0:
             continue
         cx = M["m10"] / M["m00"]
-        x_coords.append(cx)
+        cy = M["m01"] / M["m00"]
+        spots.append(BrightSpot(cx, cy, area))
         if debug:
-            cy = M["m01"] / M["m00"]
             print(f"  [bright] x={cx:.1f}  y={cy:.1f}  alan={area:.0f}px  "
                   f"esik={thresh_val}  max={max_val:.0f}")
+    return spots
 
-    return x_coords
+
+def detect(frame_bgr: np.ndarray,
+           peak_ratio: float = PEAK_RATIO,
+           debug: bool = False) -> list[float]:
+    """Eski API: sadece x-koordinatlarini doner."""
+    return [s.x for s in detect_spots(frame_bgr, peak_ratio, debug)]
 
 
 def draw_detections(frame_bgr: np.ndarray,

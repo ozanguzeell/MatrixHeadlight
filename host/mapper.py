@@ -60,6 +60,45 @@ class LEDMapper:
         return int(min(range(NUM_LEDS),
                        key=lambda i: abs(self._centers[i] - x)))
 
+    def set_image_width(self, w: int) -> None:
+        """Gercek goruntu genisligini ayarla; LED merkezleri yeniden hesaplanir.
+        Varsayilan kalibrasyon (calibration.json yok) modunda gereklidir."""
+        if self._cal.get("timestamp") == "varsayilan-lineer" and w != self._img_width:
+            self._img_width = w
+            step = w / NUM_LEDS
+            self._centers = [step * (i + 0.5) for i in range(NUM_LEDS)]
+
+    def _led_segment(self, i: int) -> tuple[float, float]:
+        """LED i'nin kapladigi x araligi (sol komsu merkezi - sag komsu merkezi
+        ortasi). En sol/sag LED icin 0 ve img_width sinirlari kullanilir."""
+        if i == 0:
+            left = 0.0
+        else:
+            left = (self._centers[i - 1] + self._centers[i]) / 2.0
+        if i == NUM_LEDS - 1:
+            right = float(self._img_width)
+        else:
+            right = (self._centers[i] + self._centers[i + 1]) / 2.0
+        return left, right
+
+    def bbox_to_led_indices(self, x1: float, x2: float) -> list[int]:
+        """Bbox'in x aralığına KISMEN DAHI dokunan tum LED indekslerini doner.
+
+        Eski mantik (sadece LED merkezi bbox icinde): bbox kenarinda olan
+        LED'leri kaciriyordu. Yeni mantik: LED'in segmenti (kapsama alani)
+        bbox ile cakisiyorsa o LED dahildir.
+        """
+        leds: list[int] = []
+        for i in range(NUM_LEDS):
+            seg_left, seg_right = self._led_segment(i)
+            # Iki aralik cakisma kontrolu
+            if seg_right > x1 and seg_left < x2:
+                leds.append(i)
+        if not leds:
+            cx = (x1 + x2) / 2.0
+            leds = [self.pixel_to_led_index(cx)]
+        return leds
+
     def pixel_to_led_weights(self, x: float,
                               sigma_frac: float = 0.08) -> list[float]:
         """12 uzunluklu kararma agirlik dizisi doner.
