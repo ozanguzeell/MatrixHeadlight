@@ -1,9 +1,0 @@
-# Matrix Headlight - host (Python) bagimliliklar
-
-pyserial>=3.5
-numpy>=1.24
-opencv-python>=4.9
-
-# Faz 5: RTX 3060 icin CUDA destekli ONNX runtime
-# (onnxruntime-gpu, onnxruntime ile ayni anda yuklenemez; birini sec)
-# pip install onnxruntime-gpu>=1.17
