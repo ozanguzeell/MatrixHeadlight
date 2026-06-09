@@ -1,0 +1,26 @@
+# PlatformIO build
+.pio/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# YOLO model dosyalari (buyuk binary — ayri indirilir)
+*.pt
+*.onnx
+models/
+
+# Kalibrasyon (cihaza ozel, uretilen dosya)
+config/calibration.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
