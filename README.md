@@ -1,6 +1,6 @@
 # Matrix Headlight System
 
-Camera-based adaptive LED headlight control system. Detects oncoming vehicles in real time using AI and dims only the relevant LED segments — preventing glare without leaving the driver in the dark.
+AI based adaptive LED headlight control system. Detects oncoming vehicles in real time using AI and dims only the relevant LED segments — preventing glare without leaving the driver in the dark.
 
 ---
 
